@@ -1,0 +1,20 @@
+{
+  "name": "vulnerable-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Intentionally vulnerable JWT API for the JWT Security Lab.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/index.js",
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts"
+  },
+  "dependencies": {
+    "fastify": "^4.28.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.4.5"
+  }
+}
