@@ -1,0 +1,18 @@
+services:
+  vulnerable-api:
+    build: ./vulnerable-api
+    container_name: jwtseclab-vuln
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+    restart: unless-stopped
+
+  secure-api:
+    build: ./secure-api
+    container_name: jwtseclab-secure
+    ports:
+      - "4001:4001"
+    environment:
+      - PORT=4001
+    restart: unless-stopped
