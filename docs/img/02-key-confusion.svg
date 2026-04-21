@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="3" result="offsetblur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.25"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="680" fill="#f8fafc"/>
+  <text x="640.0" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Attack #2 — HS256 / RS256 key confusion</text>
+  <text x="640.0" y="74" text-anchor="middle" font-size="14" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" fill="#64748b">Same forged token, both APIs. :4000 hands out the admin flag; :4001 rejects with 401.</text>
+  <g filter="url(#shadow)">
+<rect x="60" y="130" width="580" height="430" rx="10" fill="#0f172a" stroke="#dc2626" stroke-width="2.5"/>
+<rect x="60" y="130" width="580" height="34" rx="10" fill="#1e293b"/>
+<rect x="60" y="154" width="580" height="10" fill="#1e293b"/>
+</g>
+<circle cx="78" cy="147" r="6" fill="#ef4444"/>
+<circle cx="98" cy="147" r="6" fill="#f59e0b"/>
+<circle cx="118" cy="147" r="6" fill="#10b981"/>
+<text x="350.0" y="152" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" fill="#94a3b8">attacker ~ :4000</text>
+<rect x="559.5" y="137" width="70.5" height="20" rx="10" fill="#7f1d1d"/><text x="594.75" y="151" text-anchor="middle" font-size="10" font-weight="700" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" fill="#fecaca">SUCCESS</text>
+<text x="78" y="186" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" xml:space="preserve">
+<tspan fill="#67e8f9">$ </tspan>
+<tspan fill="#e2e8f0">./attacks/02-hs-rs-confusion.sh</tspan>
+</text>
+<text x="78" y="206" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" fill="#4ade80">[+] Fetched RSA public key from /jwks.pem</text>
+<text x="78" y="226" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" fill="#4ade80">[+] Forged HS256 token signed with the public-key bytes:</text>
+<text x="78" y="246" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" xml:space="preserve">
+<tspan fill="#f472b6">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InJzYS1wdW</tspan>
+</text>
+<text x="78" y="266" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" xml:space="preserve">
+<tspan fill="#f472b6">IifQ.eyJzdWIiOiJhZG1pbiIs…OilI_h7LBEsYHhjnAbOwLjl7yjKs</tspan>
+</text>
+<text x="78" y="286" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" xml:space="preserve">
+<tspan fill="#f472b6">JtoAzRQywa1b8vI</tspan>
+</text>
+<text x="78" y="306" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" fill="#e2e8f0"></text>
+<text x="78" y="326" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" xml:space="preserve">
+<tspan fill="#67e8f9">$ </tspan>
+<tspan fill="#e2e8f0">curl -H &quot;Authorization: Bearer $TOKEN&quot; :4000/admin</tspan>
+</text>
+<text x="78" y="346" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="700" xml:space="preserve">
+<tspan fill="#e2e8f0">{&quot;secret&quot;:</tspan>
+<tspan fill="#facc15">&quot;flag{admin-area-vulnerable}&quot;</tspan>
+<tspan fill="#e2e8f0">}</tspan>
+</text><g filter="url(#shadow)">
+<rect x="660" y="130" width="560" height="430" rx="10" fill="#0f172a" stroke="#059669" stroke-width="2.5"/>
+<rect x="660" y="130" width="560" height="34" rx="10" fill="#1e293b"/>
+<rect x="660" y="154" width="560" height="10" fill="#1e293b"/>
+</g>
+<circle cx="678" cy="147" r="6" fill="#ef4444"/>
+<circle cx="698" cy="147" r="6" fill="#f59e0b"/>
+<circle cx="718" cy="147" r="6" fill="#10b981"/>
+<text x="940.0" y="152" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" fill="#94a3b8">attacker ~ :4001</text>
+<rect x="1132.0" y="137" width="78.0" height="20" rx="10" fill="#065f46"/><text x="1171.0" y="151" text-anchor="middle" font-size="10" font-weight="700" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" fill="#bbf7d0">REJECTED</text>
+<text x="678" y="186" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" xml:space="preserve">
+<tspan fill="#67e8f9">$ </tspan>
+<tspan fill="#e2e8f0"># same token, different server</tspan>
+</text>
+<text x="678" y="206" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" fill="#4ade80">[+] Replaying HS/RS-confusion token against :4001...</text>
+<text x="678" y="226" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" fill="#94a3b8">    token: eyJhbGciOiJIUzI1Ni…OilI_h7LBEsYHhjnAbOw</text>
+<text x="678" y="246" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" fill="#e2e8f0"></text>
+<text x="678" y="266" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" xml:space="preserve">
+<tspan fill="#67e8f9">$ </tspan>
+<tspan fill="#e2e8f0">curl -H &quot;Authorization: Bearer $TOKEN&quot; :4001/admin</tspan>
+</text>
+<text x="678" y="286" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="700" xml:space="preserve">
+<tspan fill="#94a3b8">HTTP/1.1 </tspan>
+<tspan fill="#f87171">401 Unauthorized</tspan>
+</text>
+<text x="678" y="306" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" xml:space="preserve">
+<tspan fill="#e2e8f0">{&quot;error&quot;:</tspan>
+<tspan fill="#f87171">&quot;invalid token&quot;</tspan>
+<tspan fill="#e2e8f0">}</tspan>
+</text>
+<text x="678" y="326" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" fill="#e2e8f0"></text>
+<text x="678" y="346" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="11" font-weight="400" fill="#4ade80">✗ secure-api rejects before any HMAC code runs:</text>
+<text x="678" y="366" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="11" font-weight="400" fill="#4ade80">  alg=&quot;HS256&quot; not in allowlist {&quot;RS256&quot;}.</text>
+      <g>
+        <rect x="60" y="580" width="1160" height="72" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+        <text x="80" y="604" font-size="13" font-weight="700" fill="#0f172a">Why it works on :4000</text>
+        <text x="80" y="624" font-size="12" fill="#475569">The verifier picks the algorithm from the header. When the attacker sends alg=HS256 + kid=rsa-pub,</text>
+        <text x="80" y="640" font-size="12" fill="#475569">the server loads the RSA <tspan font-weight="700">public</tspan> key from its store and HMACs with those bytes — matching the attacker.</text>
+
+        <text x="650" y="604" font-size="13" font-weight="700" fill="#0f172a">Why it cannot work on :4001</text>
+        <text x="650" y="624" font-size="12" fill="#475569">The secure verifier has <tspan font-weight="700">no HMAC code path at all</tspan>. alg must equal "RS256" and signature</text>
+        <text x="650" y="640" font-size="12" fill="#475569">verification is always asymmetric. Key confusion is impossible by construction, not by validation.</text>
+      </g>
+    
+</svg>

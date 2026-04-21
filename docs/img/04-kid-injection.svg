@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="3" result="offsetblur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.25"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="680" fill="#f8fafc"/>
+  <text x="640.0" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Attack #4 — kid header injection</text>
+  <text x="640.0" y="74" text-anchor="middle" font-size="14" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" fill="#64748b">Attacker-controlled kid is used as a filesystem path; /dev/null yields an empty HMAC key.</text>
+  <g filter="url(#shadow)">
+<rect x="60" y="120" width="740" height="440" rx="10" fill="#0f172a" stroke="#dc2626" stroke-width="2.5"/>
+<rect x="60" y="120" width="740" height="34" rx="10" fill="#1e293b"/>
+<rect x="60" y="144" width="740" height="10" fill="#1e293b"/>
+</g>
+<circle cx="78" cy="137" r="6" fill="#ef4444"/>
+<circle cx="98" cy="137" r="6" fill="#f59e0b"/>
+<circle cx="118" cy="137" r="6" fill="#10b981"/>
+<text x="430.0" y="142" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" fill="#94a3b8">attacker ~ kid-injection</text>
+<rect x="652.0" y="127" width="138.0" height="20" rx="10" fill="#7f1d1d"/><text x="721.0" y="141" text-anchor="middle" font-size="10" font-weight="700" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" fill="#fecaca">VULNERABLE :4000</text>
+<text x="78" y="176" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" xml:space="preserve">
+<tspan fill="#67e8f9">$ </tspan>
+<tspan fill="#e2e8f0">./attacks/04-kid-injection.sh</tspan>
+</text>
+<text x="78" y="196" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" fill="#4ade80">[+] Forged token (kid points outside key store):</text>
+<text x="78" y="216" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" xml:space="preserve">
+<tspan fill="#f87171">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Ii4uLy4uLy4uLy</tspan>
+</text>
+<text x="78" y="236" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" xml:space="preserve">
+<tspan fill="#f87171">4uLy4uLy4uLy4uLy4uLy4uL2Rldi9udWxsIn0</tspan>
+<tspan fill="#e2e8f0">.</tspan>
+<tspan fill="#f472b6">eyJzdWIi…</tspan>
+</text>
+<text x="78" y="256" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" fill="#e2e8f0"></text>
+<text x="78" y="276" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" fill="#4ade80">[+] Vulnerable verifier:</text>
+<text x="78" y="296" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" xml:space="preserve">
+<tspan fill="#94a3b8">  const path = join(KEY_STORE_DIR, kid);</tspan>
+<tspan fill="#f87171">   // no sanitization!</tspan>
+</text>
+<text x="78" y="316" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" xml:space="preserve">
+<tspan fill="#94a3b8">  return readFileSync(path);</tspan>
+<tspan fill="#f87171">              // → /dev/null → 0 bytes</tspan>
+</text>
+<text x="78" y="336" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" fill="#e2e8f0"></text>
+<text x="78" y="356" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" xml:space="preserve">
+<tspan fill="#67e8f9">$ </tspan>
+<tspan fill="#e2e8f0">curl -H &quot;Authorization: Bearer $TOKEN&quot; :4000/admin</tspan>
+</text>
+<text x="78" y="376" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="700" xml:space="preserve">
+<tspan fill="#e2e8f0">{&quot;secret&quot;:</tspan>
+<tspan fill="#facc15">&quot;flag{admin-area-vulnerable}&quot;</tspan>
+<tspan fill="#e2e8f0">}</tspan>
+</text>
+      <g>
+        <rect x="840" y="120" width="380" height="440" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+        <rect x="840" y="120" width="380" height="36" rx="10" fill="#f1f5f9"/>
+        <rect x="840" y="146" width="380" height="10" fill="#f1f5f9"/>
+        <text x="860" y="144" font-size="13" font-weight="700" fill="#0f172a">Decoded header (via jwt.io)</text>
+
+        <rect x="860" y="178" width="340" height="140" rx="6" fill="#0f172a"/>
+        <text x="876" y="200" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="12" fill="#e2e8f0">{</text>
+        <text x="890" y="218" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="12">
+          <tspan fill="#67e8f9">"alg"</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#facc15">"HS256"</tspan><tspan fill="#e2e8f0">,</tspan>
+        </text>
+        <text x="890" y="236" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="12">
+          <tspan fill="#67e8f9">"typ"</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#facc15">"JWT"</tspan><tspan fill="#e2e8f0">,</tspan>
+        </text>
+        <text x="890" y="254" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="12">
+          <tspan fill="#67e8f9">"kid"</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#f87171">"../../../../../</tspan>
+        </text>
+        <text x="920" y="272" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="12">
+          <tspan fill="#f87171">../../../dev/null"</tspan>
+        </text>
+        <text x="876" y="294" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="12" fill="#e2e8f0">}</text>
+
+        <path d="M 1100 264 C 1140 264, 1150 340, 1120 360" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 3" marker-end="url(#arrow-red)"/>
+
+        <text x="860" y="356" font-size="12" font-weight="700" fill="#991b1b">⚠ Traversable filesystem path</text>
+        <text x="860" y="378" font-size="11" fill="#475569">The kid is treated as a path component.</text>
+        <text x="860" y="394" font-size="11" fill="#475569">Traversing out of the key store to</text>
+        <text x="860" y="410" font-size="11" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" fill="#0f172a">/dev/null</text>
+        <text x="935" y="410" font-size="11" fill="#475569">yields 0 key bytes —</text>
+        <text x="860" y="426" font-size="11" fill="#475569">trivially reproducible by the attacker.</text>
+
+        <rect x="860" y="450" width="340" height="90" rx="6" fill="#ecfdf5" stroke="#059669"/>
+        <text x="876" y="472" font-size="12" font-weight="700" fill="#065f46">Fix (secure-api)</text>
+        <text x="876" y="490" font-size="11" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" fill="#064e3b">const pub = getVerifyingKey(kid);</text>
+        <text x="876" y="506" font-size="11" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" fill="#064e3b">if (!pub) throw new JwtError();</text>
+        <text x="876" y="526" font-size="11" fill="#064e3b">In-memory registry — no filesystem, no lookup</text>
+      </g>
+    
+</svg>

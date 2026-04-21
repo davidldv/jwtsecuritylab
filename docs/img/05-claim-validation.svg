@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="3" result="offsetblur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.25"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="680" fill="#f8fafc"/>
+  <text x="640.0" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Attack #5 — Missing claim validation</text>
+  <text x="640.0" y="74" text-anchor="middle" font-size="14" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" fill="#64748b">exp in 2001, wrong iss, wrong aud — and still accepted, because :4000 only validates the signature.</text>
+  <g filter="url(#shadow)">
+<rect x="60" y="130" width="640" height="440" rx="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/>
+<rect x="60" y="130" width="640" height="34" rx="10" fill="#1e293b"/>
+<rect x="60" y="154" width="640" height="10" fill="#1e293b"/>
+</g>
+<circle cx="78" cy="147" r="6" fill="#ef4444"/>
+<circle cx="98" cy="147" r="6" fill="#f59e0b"/>
+<circle cx="118" cy="147" r="6" fill="#10b981"/>
+<text x="380.0" y="152" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" fill="#94a3b8">attacker ~ same token, both APIs</text>
+<text x="78" y="186" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" xml:space="preserve">
+<tspan fill="#67e8f9">$ </tspan>
+<tspan fill="#e2e8f0">./attacks/05-missing-claim-validation.sh</tspan>
+</text>
+<text x="78" y="206" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" fill="#4ade80">[+] Token with expired exp + bogus iss/aud:</text>
+<text x="78" y="226" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="12" font-weight="400" fill="#f472b6">eyJhbGciOiJIUzI1Ni….rFVS5ZH73VplYnZ0IBV16DJfqgQp</text>
+<text x="78" y="246" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" fill="#e2e8f0"></text>
+<text x="78" y="266" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" xml:space="preserve">
+<tspan fill="#67e8f9">$ </tspan>
+<tspan fill="#e2e8f0">curl -H &quot;Authorization: Bearer $T&quot; :4000/admin</tspan>
+</text>
+<text x="78" y="286" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="700" xml:space="preserve">
+<tspan fill="#e2e8f0">{&quot;secret&quot;:</tspan>
+<tspan fill="#facc15">&quot;flag{admin-area-vulnerable}&quot;</tspan>
+<tspan fill="#e2e8f0">}</tspan>
+</text>
+<text x="78" y="306" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" fill="#e2e8f0"></text>
+<text x="78" y="326" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" xml:space="preserve">
+<tspan fill="#67e8f9">$ </tspan>
+<tspan fill="#e2e8f0">curl -H &quot;Authorization: Bearer $T&quot; :4001/admin</tspan>
+</text>
+<text x="78" y="346" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="700" xml:space="preserve">
+<tspan fill="#94a3b8">HTTP/1.1 </tspan>
+<tspan fill="#f87171">401 Unauthorized</tspan>
+</text>
+<text x="78" y="366" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="13" font-weight="400" xml:space="preserve">
+<tspan fill="#e2e8f0">{&quot;error&quot;:</tspan>
+<tspan fill="#f87171">&quot;invalid token&quot;</tspan>
+<tspan fill="#e2e8f0">}</tspan>
+</text>
+      <g>
+        <rect x="740" y="130" width="480" height="440" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+        <rect x="740" y="130" width="480" height="36" rx="10" fill="#f1f5f9"/>
+        <rect x="740" y="156" width="480" height="10" fill="#f1f5f9"/>
+        <text x="760" y="154" font-size="13" font-weight="700" fill="#0f172a">Decoded payload (via jwt.io)</text>
+
+        <rect x="760" y="188" width="440" height="198" rx="6" fill="#0f172a"/>
+        <text x="776" y="210" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="12" fill="#e2e8f0">{</text>
+        <text x="790" y="228" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="12">
+          <tspan fill="#67e8f9">"sub"</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#facc15">"admin"</tspan><tspan fill="#e2e8f0">,</tspan>
+        </text>
+        <text x="790" y="246" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="12">
+          <tspan fill="#67e8f9">"role"</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#facc15">"admin"</tspan><tspan fill="#e2e8f0">,</tspan>
+        </text>
+        <text x="790" y="264" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="12">
+          <tspan fill="#67e8f9">"iat"</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#f472b6">1000000000</tspan><tspan fill="#e2e8f0">,   </tspan><tspan fill="#94a3b8">// 2001-09-09</tspan>
+        </text>
+        <text x="790" y="282" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="12">
+          <tspan fill="#67e8f9">"exp"</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#f87171">1000000001</tspan><tspan fill="#e2e8f0">,   </tspan><tspan fill="#f87171">// 25 years ago</tspan>
+        </text>
+        <text x="790" y="300" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="12">
+          <tspan fill="#67e8f9">"iss"</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#f87171">"some-other-service"</tspan><tspan fill="#e2e8f0">,</tspan>
+        </text>
+        <text x="790" y="318" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="12">
+          <tspan fill="#67e8f9">"aud"</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#f87171">"not-this-api"</tspan>
+        </text>
+        <text x="776" y="346" font-family="'JetBrains Mono', 'Fira Code', 'Menlo', monospace" font-size="12" fill="#e2e8f0">}</text>
+
+        <rect x="760" y="408" width="210" height="150" rx="6" fill="#fef2f2" stroke="#dc2626"/>
+        <text x="776" y="430" font-size="12" font-weight="700" fill="#991b1b">:4000 vulnerable-api</text>
+        <text x="776" y="450" font-size="11" fill="#7f1d1d">✗ signature valid</text>
+        <text x="776" y="468" font-size="11" fill="#7f1d1d">✗ exp ignored</text>
+        <text x="776" y="486" font-size="11" fill="#7f1d1d">✗ iss ignored</text>
+        <text x="776" y="504" font-size="11" fill="#7f1d1d">✗ aud ignored</text>
+        <text x="776" y="528" font-size="12" font-weight="700" fill="#991b1b">→ accepts the flag</text>
+
+        <rect x="990" y="408" width="210" height="150" rx="6" fill="#ecfdf5" stroke="#059669"/>
+        <text x="1006" y="430" font-size="12" font-weight="700" fill="#065f46">:4001 secure-api</text>
+        <text x="1006" y="450" font-size="11" fill="#064e3b">✓ alg allowlist</text>
+        <text x="1006" y="468" font-size="11" fill="#064e3b">✓ exp + skew window</text>
+        <text x="1006" y="486" font-size="11" fill="#064e3b">✓ iss match required</text>
+        <text x="1006" y="504" font-size="11" fill="#064e3b">✓ aud match required</text>
+        <text x="1006" y="528" font-size="12" font-weight="700" fill="#065f46">→ 401 invalid token</text>
+      </g>
+    
+</svg>
